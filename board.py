@@ -32,13 +32,24 @@ class Board:
     def move_piece(self, start_pos, end_pos):
         start_row, start_col = start_pos
         end_row, end_col = end_pos
+        if not self.is_on_board(start_row, start_col) or not self.is_on_board(end_row, end_col):
+            print("Erreur: Coordonnées hors du plateau!")
+            return False
         piece = self.grid[start_row][start_col]
         if piece is None:
-            print("Erreur: Pas de piece sur cette la case de départ!")
+            print("Erreur: Pas de piece sur la case de départ!")
             return False
+        target = self.grid[end_row][end_col]
+        if target is not None:
+            if piece[0] == target[0]:
+                print("Erreur: On ne mange pas ses amis!")
+                return False
         self.grid[end_row][end_col] = piece
         self.grid[start_row][start_col] = None
         return True
+    
+    def is_on_board(self, row, col):
+        return 0 <= row < 8 and 0 <= col < 8
     
 if __name__ == "__main__":
     game_board = Board()
