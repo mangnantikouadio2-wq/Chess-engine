@@ -1,7 +1,17 @@
+import moves
+
 class Board:
     def __init__(self):
         self.grid = [[None for _ in range(8)] for _ in range(8)]
         self.setup_pieces()
+        self.move_logic = {
+            'R': moves.get_rook_moves,
+            'B': moves.get_bishop_moves,
+            'P': moves.get_pawn_moves,
+            'N': moves.get_knight_moves,
+            'Q': moves.get_queen_moves,
+            'K': moves.get_king_moves
+        }
     
     def setup_pieces(self):
         for i in range(8):
@@ -28,25 +38,19 @@ class Board:
                     line += case + " "
             res += line + "\n"
         return res
-    
+
     def move_piece(self, start_pos, end_pos):
         start_row, start_col = start_pos
-        end_row, end_col = end_pos
-        if not self.is_on_board(start_row, start_col) or not self.is_on_board(end_row, end_col):
-            print("Erreur: Coordonnées hors du plateau!")
-            return False
         piece = self.grid[start_row][start_col]
-        if piece is None:
-            print("Erreur: Pas de piece sur la case de départ!")
+        type_piece = piece[1]
+        possible_moves = self.move_logic[type_piece](self, start_pos)
+        if end_pos in possible_moves:
+            self.grid[end_pos[0]][end_pos[1]] = piece
+            self.grid[start_row][start_col] = None
+            return True
+        else:
+            print("Mouvement non autorisé!")
             return False
-        target = self.grid[end_row][end_col]
-        if target is not None:
-            if piece[0] == target[0]:
-                print("Erreur: On ne mange pas ses amis!")
-                return False
-        self.grid[end_row][end_col] = piece
-        self.grid[start_row][start_col] = None
-        return True
     
     def is_on_board(self, row, col):
         return 0 <= row < 8 and 0 <= col < 8
