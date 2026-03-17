@@ -31,7 +31,7 @@ def get_stepping_moves(board, pos, directions):
         elif target[0] != color:
             moves.append((r, c))
         else:
-            break
+            continue
     return moves
 
 def get_rook_moves(board, pos):

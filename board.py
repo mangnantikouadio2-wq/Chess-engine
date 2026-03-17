@@ -43,6 +43,8 @@ class Board:
         start_row, start_col = start_pos
         piece = self.grid[start_row][start_col]
         type_piece = piece[1]
+        if piece is None:
+            return False
         possible_moves = self.move_logic[type_piece](self, start_pos)
         if end_pos in possible_moves:
             self.grid[end_pos[0]][end_pos[1]] = piece
