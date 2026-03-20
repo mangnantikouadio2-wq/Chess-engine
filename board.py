@@ -57,6 +57,14 @@ class Board:
     def is_on_board(self, row, col):
         return 0 <= row < 8 and 0 <= col < 8
     
+    def find_king(self, color):
+        target = color + 'K'
+        for row in range(8):
+            for col in range(8):
+                if self.grid[row][col] == target:
+                    return (row, col)
+        return None
+    
 if __name__ == "__main__":
     game_board = Board()
     print("plateau initial:")

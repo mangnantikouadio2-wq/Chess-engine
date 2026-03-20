@@ -1,3 +1,9 @@
+ROOK_DIRS = [(1,0), (-1, 0), (0, 1), (0, -1)]
+BISHOP_DIRS = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
+KNIGHT_DIRS = [(2, 1), (2, -1), (-2, 1), (-2, -1), (1, 2), (1, -2), (-1, 2), (-1, -2)]
+QUEEN_DIRS = ROOK_DIRS + BISHOP_DIRS
+KING_DIRS = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+
 def get_slicing_moves(board, pos, directions):
     moves = []
     row, col = pos
@@ -35,23 +41,19 @@ def get_stepping_moves(board, pos, directions):
     return moves
 
 def get_rook_moves(board, pos):
-    directions = [(1,0), (-1, 0), (0, 1), (0, -1)]
-    return get_slicing_moves(board, pos, directions)
+    return get_slicing_moves(board, pos, ROOK_DIRS)
 
 def get_bishop_moves(board, pos):
-    directions = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
-    return get_slicing_moves(board, pos, directions)
+    return get_slicing_moves(board, pos, BISHOP_DIRS)
 
 def get_queen_moves(board, pos):
-    return get_rook_moves(board, pos) + get_bishop_moves(board, pos)
+    return get_rook_moves(board, pos, QUEEN_DIRS)
 
 def get_king_moves(board, pos): 
-    directions = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)]
-    return get_stepping_moves(board, pos, directions)
+    return get_stepping_moves(board, pos, KING_DIRS)
 
 def get_knight_moves(board, pos):
-    directions = [(2, 1), (2, -1), (-2, 1), (-2, -1), (1, 2), (1, -2), (-1, 2), (-1, -2)]
-    return get_stepping_moves(board, pos, directions)
+    return get_stepping_moves(board, pos, KNIGHT_DIRS)
 
 def get_pawn_moves(board, pos):
     moves = []
